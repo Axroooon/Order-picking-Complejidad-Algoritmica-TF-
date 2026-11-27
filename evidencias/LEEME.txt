@@ -1,0 +1,25 @@
+Scripts de verificación del informe (Picking TSP)
+=================================================
+Estructura:
+   Order_picking_almacen.py   programa
+   datasets/                   dataset_nodos.csv, dataset_aristas.csv
+   evidencias/                 scripts de verificación (esta carpeta)
+
+Ejecute cada script desde la carpeta evidencias/ o desde la raíz, por ejemplo:
+   python evidencias/1_verificar_held_karp.py
+   La terminal solo muestra el avance; al terminar se abre una ventana de Matplotlib
+   con el gráfico, la tabla de resultados y el veredicto (verde = cumple).
+   Use la barra de la ventana para acercar (lupa), desplazar o guardar la imagen.
+
+_comun.py                 Módulo auxiliar: NO se ejecuta; lo importan los scripts 1 a 5. No lo borre.
+                          Localiza el programa (carpeta padre) y los CSV (datasets/).
+1_verificar_held_karp.py  Held-Karp = fuerza bruta (83/83 pedidos, m = 2..10).        ~1 min
+2_verificar_fase1.py      D de A* = D de Dijkstra; cuello de botella de la Fase 1.    ~30 s
+3_verificar_umbral.py     Tiempo y memoria de Held-Karp por m (justifica UMBRAL=16).  ~15 s (m_max=20)
+4_verificar_gap.py        GAP del voraz y del voraz + 2-Opt frente al óptimo.          ~1 min
+5_verificar_tiempos.py    Tiempos del flujo completo m = 1..1500 y pasadas k de 2-Opt. ~15 s
+
+Para guardar las imágenes sin abrir ventanas:  set VERIF_PNG=1  (Windows)  /  VERIF_PNG=1 python ...  (Linux/Mac)
+
+Los tiempos absolutos dependen del equipo; las conclusiones (igualdad de costos,
+igualdad de matrices, forma de crecimiento, GAP) no.
