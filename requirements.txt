@@ -1,0 +1,9 @@
+# Dependencias de Order_picking_almacen.py y de la carpeta evidencias/
+# Versiones con las que se hicieron las mediciones del informe (Python 3.12):
+#   networkx 3.7 · numpy 2.5.5 · pandas 3.1.1 · matplotlib 3.11.2 · scipy 1.18.1
+# tkinter no va aquí: viene incluido con Python (en Windows, marcar «tcl/tk» al instalar).
+networkx>=3.7
+numpy>=2.5
+pandas>=3.1
+matplotlib>=3.11
+scipy>=1.18
